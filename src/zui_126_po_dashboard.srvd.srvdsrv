@@ -1,0 +1,4 @@
+@EndUserText.label: 'Expose for dashboard'
+define service ZUI_126_PO_DASHBOARD {
+  expose ZC_126_PO_DASHBOARD as PoDashboard;
+}   

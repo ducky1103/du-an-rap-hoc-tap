@@ -1,0 +1,65 @@
+unmanaged implementation in class zbp_126_po_demo unique;
+strict ( 2 );
+with draft;
+
+define behavior for Z126_PO_DEMO alias Header
+draft table Y126_PO_HEAD_D
+late numbering
+lock master
+total etag CreatedDate
+authorization master (global)
+{
+  create;
+  update;
+  delete;
+
+  // --- PHẦN SỬA LỖI QUAN TRỌNG: Thêm đủ bộ Action Draft ---
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  // --------------------------------------------------------
+
+  association _Items { create; with draft; }
+
+  field ( readonly ) PoNumber;
+  field ( mandatory ) CompanyCode, PoType, Supplier;
+
+  // Giúp hệ thống biết field nào trên UI tương ứng field nào trong BAPI
+  mapping for bapimepoheader control bapimepoheaderx
+  {
+    PoType           = doc_type;
+    CompanyCode      = comp_code;
+    Supplier         = vendor;
+    PurchOrg         = purch_org;
+    PurchGroup       = pur_group;
+    DocumentCurrency = currency;
+  }
+}
+
+define behavior for Z126_PO_ITEM_DEMO alias Item
+draft table Y126_PO_ITEM_D
+late numbering
+lock dependent by _Header
+authorization dependent by _Header
+{
+  update;
+  delete;
+
+  field ( readonly ) PoNumber, PoItem;
+  field ( mandatory ) Material, Quantity;
+
+  association _Header { with draft; }
+
+  // Mapping Item
+  mapping for bapimepoitem control bapimepoitemx
+  {
+    Material         = material;
+    Plant            = plant;
+    StorageLocation  = stge_loc;
+    Quantity         = quantity;
+    Unit             = po_unit;
+    NetPrice         = net_price;
+  }
+}

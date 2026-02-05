@@ -1,0 +1,41 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'PO Item',
+    typeNamePlural: 'PO Items',
+    title: { type: #STANDARD, value: 'PoItem' }, // Tiêu đề là số dòng (10, 20...)
+    description: { value: 'Material' }            // Mô tả là tên vật tư
+  }
+}
+annotate view ZC_126_PO_ITEM_DEMO with
+{
+  // 1. Facet: Tạo một tab "General Info" khi bấm chi tiết vào 1 dòng Item
+  @UI.facet: [ 
+    { id: 'General', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Item Data', position: 10 } 
+  ]
+
+  // 2. Các cột hiển thị
+  @UI: { lineItem: [{ position: 10 }], identification: [{ position: 10 }] }
+  PoItem;
+
+  @UI: { lineItem: [{ position: 20 }], identification: [{ position: 20 }] }
+  Material;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }] }
+  Plant;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  StorageLocation;
+
+  @UI: { lineItem: [{ position: 50 }], identification: [{ position: 50 }] }
+  Quantity;
+
+  @UI: { lineItem: [{ position: 60 }], identification: [{ position: 60 }] }
+  NetPrice;
+
+  @UI.hidden: true
+  Unit;
+  
+  @UI.hidden: true
+  DocumentCurrency; 
+}

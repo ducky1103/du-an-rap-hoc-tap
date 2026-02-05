@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for PO'
+define service ZUI_126_PO_DEMO {
+  expose ZC_126_PO_DEMO as POHeader;
+  expose ZC_126_PO_ITEM_DEMO as POItem;
+}

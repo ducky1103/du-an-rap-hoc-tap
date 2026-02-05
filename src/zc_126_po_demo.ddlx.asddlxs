@@ -1,0 +1,34 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Purchase Order',
+    typeNamePlural: 'Purchase Orders',
+    title: { type: #STANDARD, value: 'PoNumber' },
+    description: { value: 'Supplier' }
+  }
+}
+annotate view ZC_126_PO_DEMO with
+{
+  @UI.facet: [ 
+    { id: 'General', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'General Info', position: 10 },
+    { id: 'Items',   purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'PO Items', position: 20, targetElement: '_Items' }
+  ]
+
+  @UI: { lineItem: [{ position: 10 }], identification: [{ position: 10 }] ,selectionField: [{ position :10  }] }
+  PoNumber;
+
+  @UI: { lineItem: [{ position: 20 }], identification: [{ position: 20 }] }
+  CompanyCode;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }] }
+  PoType;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  Supplier;
+
+  @UI: { identification: [{ position: 50 }] }
+  PurchOrg;
+  
+  @UI: { identification: [{ position: 60 }] }
+  CreatedDate;
+}
